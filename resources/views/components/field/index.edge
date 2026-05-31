@@ -26,4 +26,15 @@
     hasErrors: fieldKey in flashMessages.get('inputErrorsBag', {}),
   })
 @end
-{{{ await $slots.main() }}}
+
+<div class="field-container">
+  @if($props.has('label'))
+    @!field.label({ text: $props.get('label') })
+  @end
+
+  <div class="control-container">
+    {{{ await $slots.main() }}}
+  </div>
+
+  @!field.error()
+</div>

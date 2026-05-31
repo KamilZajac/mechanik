@@ -1,0 +1,18 @@
+@layout()
+  <h1>Edit Car Part: {{ carPart.name }}</h1>
+
+  @form({ route: 'admin.car_parts.update', params: { id: carPart.id }, method: 'PUT' })
+    @field({ label: 'Name', name: 'name' })
+      @!input({ type: 'text', name: 'name', value: old('name') || carPart.name })
+    @end
+
+    @field({ label: 'Price', name: 'price' })
+      @!input({ type: 'number', name: 'price', value: old('price') || carPart.price, step: '0.01' })
+    @end
+
+    <div class="form-actions">
+      @!button({ text: 'Update Car Part' })
+      @!link({ route: 'admin.car_parts.index', text: 'Cancel' })
+    </div>
+  @end
+@end

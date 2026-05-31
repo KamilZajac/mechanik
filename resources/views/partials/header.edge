@@ -1,7 +1,7 @@
 <header>
   <div>
     <div>
-      @link({ route: 'home', text: 'Home' })
+      @link({ route: 'home', text: 'Jobs' })
         <svg
           width="auto"
           height="18"
@@ -19,14 +19,30 @@
     <div>
       <nav>
         @if(auth.user)
+          @if(auth.user.role === 'Admin')
+            @!link({ route: 'admin.users.index', text: 'Użytkownicy' })
+            @!link({ route: 'admin.services.index', text: 'Usługi' })
+            @!link({ route: 'admin.car_parts.index', text: 'Części' })
+            @!link({ route: 'admin.jobs.index', text: 'Zlecenia' })
+          @endif
+          @if(auth.user.role === 'Mechanic')
+            @!link({ route: 'mechanic.jobs.index', text: 'Moje Zlecenia' })
+          @endif
+          @if(auth.user.role === 'Client')
+            @!link({ route: 'client.jobs.index', text: 'Moje Zlecenia' })
+          @endif
+          @if(auth.user.role === 'Accountant')
+            @!link({ route: 'accountant.jobs.index', text: 'Zlecenia' })
+          @endif
           @!avatar({ initials: auth.user.initials })
           @form({ route: 'session.destroy', method: 'POST' })
-            @!button({ text: 'Logout' })
+            @!button({ text: 'Wyloguj się' })
           @end
         @else
-          @!link({ route: 'new_account.create', text: 'Signup' })
-          @!link({ route: 'session.create', text: 'Login' })
-        @end
+          @!link({ route: 'home', text: 'Strona Główna' })
+          @!link({ route: 'new_account.create', text: 'Zarejestruj się' })
+          @!link({ route: 'session.create', text: 'Zaloguj się' })
+        @endif
       </nav>
     </div>
   </div>

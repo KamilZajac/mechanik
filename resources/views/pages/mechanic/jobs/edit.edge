@@ -1,0 +1,154 @@
+@layout()
+  <h1>Edit Job: {{ job.id }}</h1>
+
+  @form({ route: 'mechanic.jobs.update', params: { id: job.id }, method: 'PUT' })
+    @field({ label: 'Client', name: 'clientId' })
+      @select({
+        name: 'clientId',
+        options: clients.map(c => ({
+          value: c.id,
+          name: `${c.fullName} (${c.email})`,
+          isSelected: old('clientId') ? String(old('clientId')) === String(c.id) : String(job.clientId) === String(c.id)
+        }))
+      })
+        <option value="">No Client</option>
+      @end
+    @end
+
+    @field({ label: 'Description', name: 'description' })
+      @!textarea({ name: 'description', value: old('description') || job.description || '' })
+    @end
+
+    @field({ label: 'Status', name: 'status' })
+      @select({ name: 'status' })
+        @let(currentStatus = old('status') || job.status)
+        <option value="waiting" {{ currentStatus === 'waiting' ? 'selected' : '' }}>Waiting</option>
+        <option value="in progress" {{ currentStatus === 'in progress' ? 'selected' : '' }}>In Progress</option>
+        <option value="ready" {{ currentStatus === 'ready' ? 'selected' : '' }}>Ready</option>
+        <option value="done" {{ currentStatus === 'done' ? 'selected' : '' }}>Done</option>
+      @end
+    @end
+
+    @field({ label: 'Services', name: 'serviceIds' })
+      <div class="checkbox-group">
+        @let(selectedServiceIds = old('serviceIds') || job.services.map(s => s.id))
+        @each(service in services)
+          <label>
+            <input type="checkbox" name="serviceIds[]" value="{{ service.id }}"
+              data-price="{{ service.price }}"
+              {{ selectedServiceIds.includes(service.id) ? 'checked' : '' }}>
+            {{ service.name }} (${{ service.price }})
+          </label>
+        @end
+      </div>
+    @end
+
+    @field({ label: 'Car Parts', name: 'carParts' })
+      <div id="car-parts-container">
+        @let(usages = old('carParts') || job.carPartUsages.map(u => ({ carPartId: u.carPartId, quantity: u.quantity })))
+        @each((usage, index) in usages)
+          <div class="car-part-row">
+            <select name="carParts[{{ index }}][carPartId]" class="car-part-select">
+              <option value="" data-price="0">Select Part</option>
+              @each(part in carParts)
+                <option value="{{ part.id }}" data-price="{{ part.price }}" {{ usage.carPartId === part.id ? 'selected' : '' }}>
+                  {{ part.name }} (${{ part.price }})
+                </option>
+              @end
+            </select>
+            <input type="number" name="carParts[{{ index }}][quantity]" value="{{ usage.quantity }}" min="1" placeholder="Qty" class="car-part-qty">
+            <button type="button" class="remove-part">Remove</button>
+          </div>
+        @end
+        <input type="hidden" id="car-parts-count" value="{{ usages.length }}">
+      </div>
+      <button type="button" id="add-part">Add Part</button>
+    @end
+
+    <script>
+      (function() {
+        const container = document.getElementById('car-parts-container');
+        const addBtn = document.getElementById('add-part');
+        const countInput = document.getElementById('car-parts-count');
+        const totalPriceInput = document.getElementById('totalPrice');
+        let partIndex = parseInt(countInput.value) || 0;
+
+        function calculateTotal() {
+          if (!totalPriceInput) return;
+
+          let total = 0;
+
+          // Services
+          document.querySelectorAll('input[name="serviceIds[]"]:checked').forEach(cb => {
+            total += parseFloat(cb.dataset.price || 0);
+          });
+
+          // Car Parts
+          document.querySelectorAll('.car-part-row').forEach(row => {
+            const select = row.querySelector('.car-part-select');
+            const qtyInput = row.querySelector('.car-part-qty');
+            const price = parseFloat(select.options[select.selectedIndex]?.dataset.price || 0);
+            const qty = parseInt(qtyInput.value || 0);
+            total += price * qty;
+          });
+
+          totalPriceInput.value = total.toFixed(2);
+        }
+
+        document.addEventListener('change', (e) => {
+          if (e.target.name === 'serviceIds[]' || e.target.classList.contains('car-part-select') || e.target.classList.contains('car-part-qty')) {
+            calculateTotal();
+          }
+        });
+
+        document.addEventListener('input', (e) => {
+          if (e.target.classList.contains('car-part-qty')) {
+            calculateTotal();
+          }
+        });
+
+        addBtn.addEventListener('click', () => {
+          const div = document.createElement('div');
+          div.className = 'car-part-row';
+          div.innerHTML = `
+            <select name="carParts[${partIndex}][carPartId]" class="car-part-select">
+              <option value="" data-price="0">Select Part</option>
+              @each(part in carParts)
+                <option value="{{ part.id }}" data-price="{{ part.price }}">{{ part.name }} (${{ part.price }})</option>
+              @end
+            </select>
+            <input type="number" name="carParts[${partIndex}][quantity]" value="1" min="1" placeholder="Qty" class="car-part-qty">
+            <button type="button" class="remove-part">Remove</button>
+          `;
+          container.appendChild(div);
+          partIndex++;
+          calculateTotal();
+        });
+
+        container.addEventListener('click', (e) => {
+          if (e.target.classList.contains('remove-part')) {
+            e.target.parentElement.remove();
+            calculateTotal();
+          }
+        });
+      })();
+    </script>
+
+    @field({ label: 'Start Date', name: 'startDate' })
+      @!input({ type: 'datetime-local', name: 'startDate', value: old('startDate') || (job.startDate ? job.startDate.toFormat("yyyy-MM-dd'T'HH:mm") : '') })
+    @end
+
+    @field({ label: 'End Date', name: 'endDate' })
+      @!input({ type: 'datetime-local', name: 'endDate', value: old('endDate') || (job.endDate ? job.endDate.toFormat("yyyy-MM-dd'T'HH:mm") : '') })
+    @end
+
+    @field({ label: 'Total Price', name: 'totalPrice' })
+      @!input({ type: 'number', name: 'totalPrice', id: 'totalPrice', value: old('totalPrice') || job.totalPrice, step: '0.01', readonly: true })
+    @end
+
+    <div class="form-actions">
+      @!button({ text: 'Update Job' })
+      @!link({ route: 'mechanic.jobs.index', text: 'Cancel' })
+    </div>
+  @end
+@end

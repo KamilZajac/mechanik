@@ -1,0 +1,47 @@
+@layout()
+  <h1>Job List (Accountant)</h1>
+
+  <div class="stats-container" style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+    <div class="stat-card" style="padding: 1rem; border: 1px solid #ddd; border-radius: 8px;">
+      <h3>Total Earned</h3>
+      <p style="font-size: 1.5rem; font-weight: bold;">${{ totalEarned }}</p>
+    </div>
+    <div class="stat-card" style="padding: 1rem; border: 1px solid #ddd; border-radius: 8px;">
+      <h3>Monthly Summary</h3>
+      <ul>
+        @each(item in monthlySummary)
+          <li><strong>{{ item.month }}:</strong> ${{ item.amount }}</li>
+        @end
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Client</th>
+        <th>Mechanic</th>
+        <th>Status</th>
+        <th>Description</th>
+        <th>Total Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @each(job in jobs)
+        <tr>
+          <td>{{ job.createdAt.toFormat('yyyy-MM-dd') }}</td>
+          <td>{{ job.client?.fullName || 'N/A' }}</td>
+          <td>{{ job.mechanic?.fullName || 'N/A' }}</td>
+          <td>{{ job.status }}</td>
+          <td>{{ job.description || '' }}</td>
+          <td>${{ job.totalPrice }}</td>
+          <td>
+            @!link({ route: 'accountant.jobs.show', params: { id: job.id }, text: 'View' })
+          </td>
+        </tr>
+      @end
+    </tbody>
+  </table>
+@end

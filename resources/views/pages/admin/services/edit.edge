@@ -1,0 +1,22 @@
+@layout()
+  <h1>Edit Service: {{ service.name }}</h1>
+
+  @form({ route: 'admin.services.update', params: { id: service.id }, method: 'PUT' })
+    @field({ label: 'Name', name: 'name' })
+      @!input({ type: 'text', name: 'name', value: old('name') || service.name })
+    @end
+
+    @field({ label: 'Price', name: 'price' })
+      @!input({ type: 'number', name: 'price', value: old('price') || service.price, step: '0.01' })
+    @end
+
+    @field({ label: 'Summary', name: 'summary' })
+      @!textarea({ name: 'summary', value: old('summary') || service.summary || '' })
+    @end
+
+    <div class="form-actions">
+      @!button({ text: 'Update Service' })
+      @!link({ route: 'admin.services.index', text: 'Cancel' })
+    </div>
+  @end
+@end

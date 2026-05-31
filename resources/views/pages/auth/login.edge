@@ -1,32 +1,21 @@
 @layout()
-  <div class="form-container">
-    <div>
-      <h1>Login</h1>
-      <p>Enter your email and password below to log in</p>
-    </div>
+  <div class="hero">
+    <h1>Logowanie</h1>
+    <p>Wprowadź swój e-mail i hasło poniżej, aby się zalogować</p>
 
-    <div>
-      @form({ route: 'session.store', method: 'POST' })
-        <div>
-          @field.root({ name: 'email' })
-            @!field.label({ text: 'Email' })
-            @!input.control({ type: 'email' })
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @field.root({ name: 'password' })
-            @!field.label({ text: 'Password' })
-            @!input.control({ type: 'password' })
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @!button({ text: 'Login', type: 'submit' })
-        </div>
+    @form({ route: 'session.store', method: 'POST' })
+      @field({ label: 'E-mail', name: 'email' })
+        @!input({ type: 'email', autocomplete: 'email' })
       @end
-    </div>
+
+      @field({ label: 'Hasło', name: 'password' })
+        @!input({ type: 'password', autocomplete: 'current-password' })
+      @end
+
+      <div class="form-actions">
+        @!button({ text: 'Zaloguj się', type: 'submit' })
+        @!link({ route: 'new_account.create', text: 'Nie masz konta? Zarejestruj się' })
+      </div>
+    @end
   </div>
 @end

@@ -1,5 +1,3 @@
-@let(labelTextFromSlot = await $slots.main())
-@let(labelText = labelTextFromSlot.trim() ? labelTextFromSlot : $props.get('text'))
 @let(classes = [])
 
 <label {{
@@ -12,5 +10,5 @@
     })
     .toAttrs()
 }}>
-  {{{ labelText }}}
+  {{{ await $slots.main() || $props.get('text') }}}
 </label>

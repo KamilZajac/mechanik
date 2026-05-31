@@ -6,7 +6,18 @@ import Service from '#models/service'
 import CarPartUsage from '#models/car_part_usage'
 import { randomUUID } from 'node:crypto'
 
+export enum JobStatus {
+  WAITING = 'waiting',
+  IN_PROGRESS = 'in progress',
+  READY = 'ready',
+  DONE = 'done',
+}
+
 export default class Job extends JobSchema {
+  public static selfAssignPrimaryKey = true
+
+  declare status: JobStatus
+
   @beforeCreate()
   static assignUuid(job: Job) {
     job.id = randomUUID()
@@ -22,7 +33,9 @@ export default class Job extends JobSchema {
   })
   declare mechanic: BelongsTo<typeof User>
 
-  @manyToMany(() => Service)
+  @manyToMany(() => Service, {
+    pivotTable: 'job_services',
+  })
   declare services: ManyToMany<typeof Service>
 
   @hasMany(() => CarPartUsage)

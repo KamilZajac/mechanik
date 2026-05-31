@@ -1,12 +1,12 @@
 @let(formProps = $props.get('route')
-  ? formAttributes($props.get('route'), $props.get('routeParams'), $props.get('routeOptions'))
+  ? formAttributes($props.get('route'), $props.get('params') || $props.get('routeParams'), $props.get('routeOptions'))
   : {
       method: $props.get('method'),
       action: $props.get('action'),
     })
 <form {{
   $props
-    .except(['action', 'method', 'route', 'routeParams', 'routeOptions'])
+    .except(['action', 'method', 'route', 'params', 'routeParams', 'routeOptions'])
     .merge(formProps)
     .toAttrs()
 }}>

@@ -12,7 +12,7 @@
       id: $context.id,
       value: inputValue,
       class: classes,
-      type: 'text',
+      type: $props.get('type') || 'text',
       'aria-invalid': $context.hasErrors ? 'true' : false,
       'data-invalid': $context.hasErrors ? 'true' : false,
       autofocus: $context.hasErrors ? 'true' : false,

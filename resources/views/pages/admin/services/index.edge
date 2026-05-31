@@ -1,0 +1,30 @@
+@layout()
+  <h1>Services</h1>
+  <div class="actions">
+    @!link({ route: 'admin.services.create', text: 'Add New Service' })
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @each(service in services)
+        <tr>
+          <td>{{ service.name }}</td>
+          <td>{{ service.price }}</td>
+          <td>
+            @!link({ route: 'admin.services.edit', params: { id: service.id }, text: 'Edit' })
+            @form({ route: 'admin.services.destroy', params: { id: service.id }, method: 'DELETE', class: 'inline' })
+              @!button({ text: 'Delete' })
+            @end
+          </td>
+        </tr>
+      @end
+    </tbody>
+  </table>
+@end

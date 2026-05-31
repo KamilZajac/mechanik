@@ -27,3 +27,13 @@ export const createUserValidator = vine.create({
   password: password(),
   role: vine.enum(UserRole),
 })
+
+/**
+ * Validator to use when an admin updates an existing user
+ */
+export const updateUserValidator = vine.create({
+  fullName: vine.string().nullable(),
+  email: vine.string().email().maxLength(254),
+  password: password().optional(),
+  role: vine.enum(UserRole),
+})

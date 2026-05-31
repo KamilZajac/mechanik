@@ -1,0 +1,18 @@
+@layout()
+  <h1>Create Car Part</h1>
+
+  @form({ route: 'admin.car_parts.store', method: 'POST' })
+    @field({ label: 'Name', name: 'name' })
+      @!input({ type: 'text', name: 'name', value: old('name') || '' })
+    @end
+
+    @field({ label: 'Price', name: 'price' })
+      @!input({ type: 'number', name: 'price', value: old('price') || '', step: '0.01' })
+    @end
+
+    <div class="form-actions">
+      @!button({ text: 'Create Car Part' })
+      @!link({ route: 'admin.car_parts.index', text: 'Cancel' })
+    </div>
+  @end
+@end

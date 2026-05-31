@@ -1,0 +1,44 @@
+@layout()
+  <h1>My Jobs</h1>
+  <div class="actions">
+    @!link({ route: 'mechanic.jobs.create', text: 'Add New Job' })
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Client</th>
+        <th>Status</th>
+        <th>Description</th>
+        <th>Services & Parts</th>
+        <th>Total Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @each(job in jobs)
+        <tr>
+          <td>{{ job.client?.fullName || 'N/A' }}</td>
+          <td>{{ job.status }}</td>
+          <td>{{ job.description || '' }}</td>
+          <td>
+            @each(service in job.services)
+              <span class="badge">{{ service.name }}</span>
+            @end
+            @each(usage in job.carPartUsages)
+              <span class="badge">{{ usage.carPart.name }} (x{{ usage.quantity }})</span>
+            @end
+          </td>
+          <td>${{ job.totalPrice }}</td>
+          <td>
+            @!link({ route: 'mechanic.jobs.show', params: { id: job.id }, text: 'View' })
+            @!link({ route: 'mechanic.jobs.edit', params: { id: job.id }, text: 'Edit' })
+            @form({ route: 'mechanic.jobs.destroy', params: { id: job.id }, method: 'DELETE', class: 'inline' })
+              @!button({ text: 'Delete' })
+            @end
+          </td>
+        </tr>
+      @end
+    </tbody>
+  </table>
+@end

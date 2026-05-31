@@ -51,7 +51,7 @@ export class JobServiceSchema extends BaseModel {
 }
 
 export class JobSchema extends BaseModel {
-  static $columns = ['clientId', 'createdAt', 'description', 'endDate', 'id', 'mechanicId', 'startDate', 'totalPrice', 'updatedAt'] as const
+  static $columns = ['clientId', 'createdAt', 'description', 'endDate', 'id', 'mechanicId', 'startDate', 'status', 'totalPrice', 'updatedAt'] as const
   $columns = JobSchema.$columns
   @column()
   declare clientId: number | null
@@ -68,13 +68,15 @@ export class JobSchema extends BaseModel {
   @column.dateTime()
   declare startDate: DateTime | null
   @column()
+  declare status: string
+  @column()
   declare totalPrice: number
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 }
 
 export class ServiceSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'name', 'price', 'status', 'summary', 'updatedAt'] as const
+  static $columns = ['createdAt', 'id', 'name', 'price', 'summary', 'updatedAt'] as const
   $columns = ServiceSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -84,8 +86,6 @@ export class ServiceSchema extends BaseModel {
   declare name: string
   @column()
   declare price: number
-  @column()
-  declare status: string
   @column()
   declare summary: string | null
   @column.dateTime({ autoCreate: true, autoUpdate: true })

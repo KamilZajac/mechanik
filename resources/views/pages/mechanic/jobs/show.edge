@@ -1,0 +1,65 @@
+@layout()
+  <h1>Job Details: {{ job.id }}</h1>
+
+  <div class="job-info">
+    <p><strong>Client:</strong> {{ job.client?.fullName || 'N/A' }} ({{ job.client?.email || 'N/A' }})</p>
+    <p><strong>Status:</strong> {{ job.status }}</p>
+    <p><strong>Description:</strong> {{ job.description || 'No description' }}</p>
+    <p><strong>Start Date:</strong> {{ job.startDate ? job.startDate.toFormat('ffff') : 'Not started' }}</p>
+    <p><strong>End Date:</strong> {{ job.endDate ? job.endDate.toFormat('ffff') : 'Not ended' }}</p>
+    <p><strong>Total Price:</strong> ${{ job.totalPrice }}</p>
+  </div>
+
+  <h2>Services</h2>
+  @if(job.services.length > 0)
+    <table>
+      <thead>
+        <tr>
+          <th>Service Name</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        @each(service in job.services)
+          <tr>
+            <td>{{ service.name }}</td>
+            <td>${{ service.price }}</td>
+          </tr>
+        @end
+      </tbody>
+    </table>
+  @else
+    <p>No services assigned to this job.</p>
+  @endif
+
+  <h2>Car Parts Used</h2>
+  @if(job.carPartUsages.length > 0)
+    <table>
+      <thead>
+        <tr>
+          <th>Part Name</th>
+          <th>Quantity</th>
+          <th>Price per unit</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        @each(usage in job.carPartUsages)
+          <tr>
+            <td>{{ usage.carPart.name }}</td>
+            <td>{{ usage.quantity }}</td>
+            <td>${{ usage.carPart.price }}</td>
+            <td>${{ usage.quantity * usage.carPart.price }}</td>
+          </tr>
+        @end
+      </tbody>
+    </table>
+  @else
+    <p>No car parts used for this job yet.</p>
+  @endif
+
+  <div class="actions">
+    @!link({ route: 'mechanic.jobs.edit', params: { id: job.id }, text: 'Edit Job' })
+    @!link({ route: 'mechanic.jobs.index', text: 'Back to List' })
+  </div>
+@end

@@ -3,14 +3,14 @@
 @let(linkHref = $props.has('href')
   ? $props.get('href')
   : $props.get('route')
-    ? urlFor($props.get('route'), $props.get('routeParams'), $props.get('routeOptions'))
+    ? urlFor($props.get('route'), $props.get('params') || $props.get('routeParams'), $props.get('routeOptions'))
     : undefined)
 @let(activeClass = request.url() === linkHref ? 'current' : '')
 @let(classes = [activeClass])
 
 <a {{
   $props
-    .except(['href', 'text', 'route', 'routeParams', 'routeOptions'])
+    .except(['href', 'text', 'route', 'params', 'routeParams', 'routeOptions'])
     .merge({ href: linkHref, class: classes })
     .toAttrs()
 }}>

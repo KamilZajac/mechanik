@@ -1,0 +1,30 @@
+@layout()
+  <h1>Car Parts</h1>
+  <div class="actions">
+    @!link({ route: 'admin.car_parts.create', text: 'Add New Car Part' })
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @each(part in carParts)
+        <tr>
+          <td>{{ part.name }}</td>
+          <td>{{ part.price }}</td>
+          <td>
+            @!link({ route: 'admin.car_parts.edit', params: { id: part.id }, text: 'Edit' })
+            @form({ route: 'admin.car_parts.destroy', params: { id: part.id }, method: 'DELETE', class: 'inline' })
+              @!button({ text: 'Delete' })
+            @end
+          </td>
+        </tr>
+      @end
+    </tbody>
+  </table>
+@end

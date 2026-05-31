@@ -1,48 +1,29 @@
 @layout()
-  <div class="form-container">
-    <div>
-      <h1>Signup</h1>
-      <p>Enter your details below to create your account</p>
-    </div>
+  <div class="hero">
+    <h1>Rejestracja</h1>
+    <p>Wprowadź swoje dane poniżej, aby utworzyć konto</p>
 
-    <div>
-      @form({ route: 'new_account.store', method: 'POST' })
-        <div>
-          @field.root({ name: 'fullName' })
-            @!field.label({ text: 'Full name' })
-            @!input.control()
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @field.root({ name: 'email' })
-            @!field.label({ text: 'Email' })
-            @!input.control({ type: 'email', autocomplete: 'email' })
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @field.root({ name: 'password' })
-            @!field.label({ text: 'Password' })
-            @!input.control({ type: 'password', autocomplete: 'new-password' })
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @field.root({ name: 'passwordConfirmation' })
-            @!field.label({ text: 'Confirm password' })
-            @!input.control({ type: 'password', autocomplete: 'new-password' })
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @!button({ text: 'Sign up', type: 'submit' })
-        </div>
+    @form({ route: 'new_account.store', method: 'POST' })
+      @field({ label: 'Imię i nazwisko', name: 'fullName' })
+        @!input({ type: 'text' })
       @end
-    </div>
+
+      @field({ label: 'E-mail', name: 'email' })
+        @!input({ type: 'email', autocomplete: 'email' })
+      @end
+
+      @field({ label: 'Hasło', name: 'password' })
+        @!input({ type: 'password', autocomplete: 'new-password' })
+      @end
+
+      @field({ label: 'Potwierdź hasło', name: 'passwordConfirmation' })
+        @!input({ type: 'password', autocomplete: 'new-password' })
+      @end
+
+      <div class="form-actions">
+        @!button({ text: 'Zarejestruj się', type: 'submit' })
+        @!link({ route: 'session.create', text: 'Masz już konto? Zaloguj się' })
+      </div>
+    @end
   </div>
 @end

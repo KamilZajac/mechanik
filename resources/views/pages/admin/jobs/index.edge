@@ -1,0 +1,46 @@
+@layout()
+  <h1>Jobs</h1>
+  <div class="actions">
+    @!link({ route: 'admin.jobs.create', text: 'Add New Job' })
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Client</th>
+        <th>Mechanic</th>
+        <th>Status</th>
+        <th>Description</th>
+        <th>Services</th>
+        <th>Total Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @each(job in jobs)
+        <tr>
+          <td>{{ job.client?.fullName || 'N/A' }}</td>
+          <td>{{ job.mechanic.fullName }}</td>
+          <td>{{ job.status }}</td>
+          <td>{{ job.description || '' }}</td>
+          <td>
+            @each(service in job.services)
+              <span>{{ service.name }}</span>
+            @end
+            @each(usage in job.carPartUsages)
+              <span>{{ usage.carPart.name }} (x{{ usage.quantity }})</span>
+            @end
+          </td>
+          <td>{{ job.totalPrice }}</td>
+          <td>
+            @!link({ route: 'admin.jobs.show', params: { id: job.id }, text: 'View' })
+            @!link({ route: 'admin.jobs.edit', params: { id: job.id }, text: 'Edit' })
+            @form({ route: 'admin.jobs.destroy', params: { id: job.id }, method: 'DELETE', class: 'inline' })
+              @!button({ text: 'Delete' })
+            @end
+          </td>
+        </tr>
+      @end
+    </tbody>
+  </table>
+@end
