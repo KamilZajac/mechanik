@@ -51,6 +51,9 @@ header {
   margin: auto;
   padding: 0 30px;
 }
+header .header-logo {
+  height: 90px;
+}
 header > div {
   display: flex;
   justify-content: space-between;
@@ -85,7 +88,20 @@ main {
 
 .hero {
   padding: 100px 50px;
-  max-width: 880px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.black-btn {
+  padding: 10px 20px;
+  background: var(--gray-12);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
 }
 .hero h1 {
   margin-bottom: 15px;
@@ -137,6 +153,13 @@ th {
   display: flex;
   gap: 10px;
   align-items: center;
+}
+
+.form-actions {
+  justify-content: center;
+}
+.form-actions .button {
+  margin-top: 0;
 }
 
 .inline {
@@ -213,6 +236,7 @@ form {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  margin: auto;
 }
 label {
   margin-bottom: 4px;

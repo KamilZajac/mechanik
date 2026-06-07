@@ -1,47 +1,47 @@
 @layout()
-  <h1>Job Details: {{ job.id }}</h1>
+  <h1>Szczegóły zlecenia: {{ job.id }}</h1>
 
   <div class="job-info">
-    <p><strong>Client:</strong> {{ job.client?.fullName || 'N/A' }} ({{ job.client?.email || 'N/A' }})</p>
-    <p><strong>Mechanic:</strong> {{ job.mechanic?.fullName || 'N/A' }} ({{ job.mechanic?.email || 'N/A' }})</p>
+    <p><strong>Klient:</strong> {{ job.client?.fullName || 'N/A' }} ({{ job.client?.email || 'N/A' }})</p>
+    <p><strong>Mechanik:</strong> {{ job.mechanic?.fullName || 'N/A' }} ({{ job.mechanic?.email || 'N/A' }})</p>
     <p><strong>Status:</strong> {{ job.status }}</p>
-    <p><strong>Description:</strong> {{ job.description || 'No description' }}</p>
-    <p><strong>Start Date:</strong> {{ job.startDate ? job.startDate.toFormat('ffff') : 'Not started' }}</p>
-    <p><strong>End Date:</strong> {{ job.endDate ? job.endDate.toFormat('ffff') : 'Not ended' }}</p>
-    <p><strong>Total Price:</strong> ${{ job.totalPrice }}</p>
+    <p><strong>Opis:</strong> {{ job.description || 'Brak opisu' }}</p>
+    <p><strong>Data rozpoczęcia:</strong> {{ job.startDate ? job.startDate.toFormat('ffff') : 'Nie rozpoczęto' }}</p>
+    <p><strong>Data zakończenia:</strong> {{ job.endDate ? job.endDate.toFormat('ffff') : 'Nie zakończono' }}</p>
+    <p><strong>Cena całkowita:</strong> {{ job.totalPrice }} zł</p>
   </div>
 
-  <h2>Services</h2>
+  <h2>Usługi</h2>
   @if(job.services.length > 0)
     <table>
       <thead>
         <tr>
-          <th>Service Name</th>
-          <th>Price</th>
+          <th>Nazwa usługi</th>
+          <th>Cena</th>
         </tr>
       </thead>
       <tbody>
         @each(service in job.services)
           <tr>
             <td>{{ service.name }}</td>
-            <td>${{ service.price }}</td>
+            <td>{{ service.price }} zł</td>
           </tr>
         @end
       </tbody>
     </table>
   @else
-    <p>No services assigned to this job.</p>
+    <p>Brak usług przypisanych do tego zlecenia.</p>
   @endif
 
-  <h2>Car Parts Used</h2>
+  <h2>Użyte części</h2>
   @if(job.carPartUsages.length > 0)
     <table>
       <thead>
         <tr>
-          <th>Part Name</th>
-          <th>Quantity</th>
-          <th>Price per unit</th>
-          <th>Total</th>
+          <th>Nazwa części</th>
+          <th>Ilość</th>
+          <th>Cena za jednostkę</th>
+          <th>Suma</th>
         </tr>
       </thead>
       <tbody>
@@ -49,17 +49,17 @@
           <tr>
             <td>{{ usage.carPart.name }}</td>
             <td>{{ usage.quantity }}</td>
-            <td>${{ usage.carPart.price }}</td>
-            <td>${{ usage.quantity * usage.carPart.price }}</td>
+            <td>{{ usage.carPart.price }} zł</td>
+            <td>{{ usage.quantity * usage.carPart.price }} zł</td>
           </tr>
         @end
       </tbody>
     </table>
   @else
-    <p>No car parts used for this job yet.</p>
+    <p>Nie użyto jeszcze żadnych części do tego zlecenia.</p>
   @endif
 
   <div class="actions">
-    @!link({ route: 'accountant.jobs.index', text: 'Back to List' })
+    @!link({ route: 'accountant.jobs.index', text: 'Powrót do listy' })
   </div>
 @end

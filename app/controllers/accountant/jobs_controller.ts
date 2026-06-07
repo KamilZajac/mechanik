@@ -1,6 +1,5 @@
 import Job from '#models/job'
 import type { HttpContext } from '@adonisjs/core/http'
-import { DateTime } from 'luxon'
 
 export default class JobsController {
   /**
@@ -19,6 +18,9 @@ export default class JobsController {
     // Summary per month
     const earningsByMonth: Record<string, number> = {}
     for (const job of jobs) {
+      if (!job || !job.createdAt) {
+        return ''
+      }
       const monthYear = job.createdAt.toFormat('MMMM yyyy')
       earningsByMonth[monthYear] = (earningsByMonth[monthYear] || 0) + Number(job.totalPrice)
     }

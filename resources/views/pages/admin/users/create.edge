@@ -1,8 +1,8 @@
 @layout()
-  <h1>Add New User</h1>
+  <h1>Dodaj nowego użytkownika</h1>
 
   @form({ route: 'admin.users.store' })
-    @field({ label: 'Full Name', name: 'fullName' })
+    @field({ label: 'Imię i nazwisko', name: 'fullName' })
       @!input({ name: 'fullName', value: old('fullName') || '' })
     @end
 
@@ -10,11 +10,11 @@
       @!input({ type: 'email', name: 'email', value: old('email') || '' })
     @end
 
-    @field({ label: 'Password', name: 'password' })
+    @field({ label: 'Hasło', name: 'password' })
       @!input({ type: 'password', name: 'password' })
     @end
 
-    @field({ label: 'Role', name: 'role' })
+    @field({ label: 'Rola', name: 'role' })
       @select({ name: 'role' })
         @each(role in roles)
           <option value="{{ role }}" {{ old('role') === role ? 'selected' : '' }}>
@@ -22,11 +22,11 @@
           </option>
         @end
       @end
+    @end
 
     <div class="form-actions">
-      @!button({ text: 'Create User' })
-      @!link({ route: 'admin.users.index', text: 'Cancel' })
+      @!button({ text: 'Utwórz użytkownika' })
+      @!link({ route: 'admin.users.index', text: 'Anuluj' })
     </div>
   @end
-@end
 @end

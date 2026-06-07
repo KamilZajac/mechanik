@@ -37,3 +37,10 @@ export const updateUserValidator = vine.create({
   password: password().optional(),
   role: vine.enum(UserRole),
 })
+
+/**
+ * Validator to use when a user updates their own profile
+ */
+export const updateProfileValidator = vine.create({
+  fullName: vine.string().minLength(3).maxLength(100).nullable(),
+})

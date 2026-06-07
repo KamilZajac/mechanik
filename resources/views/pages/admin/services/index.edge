@@ -1,15 +1,15 @@
 @layout()
-  <h1>Services</h1>
+  <h1>Usługi</h1>
   <div class="actions">
-    @!link({ route: 'admin.services.create', text: 'Add New Service' })
+    @!link({ route: 'admin.services.create', text: 'Dodaj nową usługę', class: 'black-btn' })
   </div>
 
   <table>
     <thead>
       <tr>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Actions</th>
+        <th>Nazwa</th>
+        <th>Cena</th>
+        <th>Akcje</th>
       </tr>
     </thead>
     <tbody>
@@ -18,9 +18,9 @@
           <td>{{ service.name }}</td>
           <td>{{ service.price }}</td>
           <td>
-            @!link({ route: 'admin.services.edit', params: { id: service.id }, text: 'Edit' })
+            @!link({ route: 'admin.services.edit', params: { id: service.id }, text: 'Edytuj' })
             @form({ route: 'admin.services.destroy', params: { id: service.id }, method: 'DELETE', class: 'inline' })
-              @!button({ text: 'Delete' })
+              @!button({ text: 'Usuń' })
             @end
           </td>
         </tr>

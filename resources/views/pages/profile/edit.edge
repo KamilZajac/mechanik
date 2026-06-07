@@ -1,0 +1,13 @@
+@layout()
+  <h1>Mój Profil</h1>
+
+  @form({ route: 'profile.update', method: 'PUT' })
+    @field({ label: 'Imię i nazwisko', name: 'fullName' })
+      @!input({ name: 'fullName', value: old('fullName') || user.fullName || '' })
+    @end
+
+    <div class="form-actions">
+      @!button({ text: 'Zapisz zmiany' })
+    </div>
+  @end
+@end

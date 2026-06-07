@@ -27,6 +27,9 @@ router
   .group(() => {
     router.post('logout', [controllers.Session, 'destroy'])
 
+    router.get('profile', [controllers.Profiles, 'edit']).as('profile.edit')
+    router.put('profile', [controllers.Profiles, 'update']).as('profile.update')
+
     router.group(() => {
       router.resource('users', controllers.admin.Users).as('users')
       router.resource('services', controllers.admin.Services).as('services')

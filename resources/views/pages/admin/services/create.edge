@@ -1,22 +1,22 @@
 @layout()
-  <h1>Create Service</h1>
+  <h1>Utwórz usługę</h1>
 
   @form({ route: 'admin.services.store', method: 'POST' })
-    @field({ label: 'Name', name: 'name' })
+    @field({ label: 'Nazwa', name: 'name' })
       @!input({ type: 'text', name: 'name', value: old('name') || '' })
     @end
 
-    @field({ label: 'Price', name: 'price' })
+    @field({ label: 'Cena', name: 'price' })
       @!input({ type: 'number', name: 'price', value: old('price') || '', step: '0.01' })
     @end
 
-    @field({ label: 'Summary', name: 'summary' })
+    @field({ label: 'Podsumowanie', name: 'summary' })
       @!textarea({ name: 'summary', value: old('summary') || '' })
     @end
 
     <div class="form-actions">
-      @!button({ text: 'Create Service' })
-      @!link({ route: 'admin.services.index', text: 'Cancel' })
+      @!button({ text: 'Utwórz usługę' })
+      @!link({ route: 'admin.services.index', text: 'Anuluj' })
     </div>
   @end
 @end

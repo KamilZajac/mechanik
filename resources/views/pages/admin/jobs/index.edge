@@ -1,19 +1,19 @@
 @layout()
-  <h1>Jobs</h1>
+  <h1>Zlecenia</h1>
   <div class="actions">
-    @!link({ route: 'admin.jobs.create', text: 'Add New Job' })
+    @!link({ route: 'admin.jobs.create', text: 'Dodaj nowe zlecenie', class: 'black-btn'})
   </div>
 
   <table>
     <thead>
       <tr>
-        <th>Client</th>
-        <th>Mechanic</th>
+        <th>Klient</th>
+        <th>Mechanik</th>
         <th>Status</th>
-        <th>Description</th>
-        <th>Services</th>
-        <th>Total Price</th>
-        <th>Actions</th>
+        <th>Opis</th>
+        <th>Usługi i części</th>
+        <th>Cena całkowita</th>
+        <th>Akcje</th>
       </tr>
     </thead>
     <tbody>
@@ -33,10 +33,10 @@
           </td>
           <td>{{ job.totalPrice }}</td>
           <td>
-            @!link({ route: 'admin.jobs.show', params: { id: job.id }, text: 'View' })
-            @!link({ route: 'admin.jobs.edit', params: { id: job.id }, text: 'Edit' })
+            @!link({ route: 'admin.jobs.show', params: { id: job.id }, text: 'Pokaż' })
+            @!link({ route: 'admin.jobs.edit', params: { id: job.id }, text: 'Edytuj' })
             @form({ route: 'admin.jobs.destroy', params: { id: job.id }, method: 'DELETE', class: 'inline' })
-              @!button({ text: 'Delete' })
+              @!button({ text: 'Usuń' })
             @end
           </td>
         </tr>

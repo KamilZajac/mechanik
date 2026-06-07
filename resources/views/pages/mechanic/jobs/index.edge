@@ -1,18 +1,18 @@
 @layout()
-  <h1>My Jobs</h1>
+  <h1>Moje zlecenia</h1>
   <div class="actions">
-    @!link({ route: 'mechanic.jobs.create', text: 'Add New Job' })
+    @!link({ route: 'mechanic.jobs.create', text: 'Dodaj nowe zlecenie' })
   </div>
 
   <table>
     <thead>
       <tr>
-        <th>Client</th>
+        <th>Klient</th>
         <th>Status</th>
-        <th>Description</th>
-        <th>Services & Parts</th>
-        <th>Total Price</th>
-        <th>Actions</th>
+        <th>Opis</th>
+        <th>Usługi i części</th>
+        <th>Cena całkowita</th>
+        <th>Akcje</th>
       </tr>
     </thead>
     <tbody>
@@ -29,12 +29,12 @@
               <span class="badge">{{ usage.carPart.name }} (x{{ usage.quantity }})</span>
             @end
           </td>
-          <td>${{ job.totalPrice }}</td>
+          <td>{{ job.totalPrice }} zł</td>
           <td>
-            @!link({ route: 'mechanic.jobs.show', params: { id: job.id }, text: 'View' })
-            @!link({ route: 'mechanic.jobs.edit', params: { id: job.id }, text: 'Edit' })
+            @!link({ route: 'mechanic.jobs.show', params: { id: job.id }, text: 'Pokaż' })
+            @!link({ route: 'mechanic.jobs.edit', params: { id: job.id }, text: 'Edytuj' })
             @form({ route: 'mechanic.jobs.destroy', params: { id: job.id }, method: 'DELETE', class: 'inline' })
-              @!button({ text: 'Delete' })
+              @!button({ text: 'Usuń' })
             @end
           </td>
         </tr>

@@ -4,22 +4,23 @@
  */
 
 export const controllers = {
+  accountant: {
+    Jobs: () => import('#controllers/accountant/jobs_controller'),
+  },
   admin: {
     CarParts: () => import('#controllers/admin/car_parts_controller'),
     Jobs: () => import('#controllers/admin/jobs_controller'),
     Services: () => import('#controllers/admin/services_controller'),
     Users: () => import('#controllers/admin/users_controller'),
   },
-  NewAccount: () => import('#controllers/new_account_controller'),
-  Session: () => import('#controllers/session_controller'),
-  mechanic: {
-    Jobs: () => import('#controllers/mechanic/jobs_controller'),
-  },
   client: {
     Jobs: () => import('#controllers/client/jobs_controller'),
   },
-  accountant: {
-    Jobs: () => import('#controllers/accountant/jobs_controller'),
-  },
   Home: () => import('#controllers/home_controller'),
+  mechanic: {
+    Jobs: () => import('#controllers/mechanic/jobs_controller'),
+  },
+  NewAccount: () => import('#controllers/new_account_controller'),
+  Profiles: () => import('#controllers/profiles_controller'),
+  Session: () => import('#controllers/session_controller'),
 }

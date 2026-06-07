@@ -1,8 +1,8 @@
 @layout()
-  <h1>Edit Job: {{ job.id }}</h1>
+  <h1>Edytuj zlecenie: {{ job.id }}</h1>
 
   @form({ route: 'mechanic.jobs.update', params: { id: job.id }, method: 'PUT' })
-    @field({ label: 'Client', name: 'clientId' })
+    @field({ label: 'Klient', name: 'clientId' })
       @select({
         name: 'clientId',
         options: clients.map(c => ({
@@ -11,25 +11,25 @@
           isSelected: old('clientId') ? String(old('clientId')) === String(c.id) : String(job.clientId) === String(c.id)
         }))
       })
-        <option value="">No Client</option>
+        <option value="">Brak klienta</option>
       @end
     @end
 
-    @field({ label: 'Description', name: 'description' })
+    @field({ label: 'Opis', name: 'description' })
       @!textarea({ name: 'description', value: old('description') || job.description || '' })
     @end
 
     @field({ label: 'Status', name: 'status' })
       @select({ name: 'status' })
         @let(currentStatus = old('status') || job.status)
-        <option value="waiting" {{ currentStatus === 'waiting' ? 'selected' : '' }}>Waiting</option>
-        <option value="in progress" {{ currentStatus === 'in progress' ? 'selected' : '' }}>In Progress</option>
-        <option value="ready" {{ currentStatus === 'ready' ? 'selected' : '' }}>Ready</option>
-        <option value="done" {{ currentStatus === 'done' ? 'selected' : '' }}>Done</option>
+        <option value="waiting" {{ currentStatus === 'waiting' ? 'selected' : '' }}>Oczekuje</option>
+        <option value="in progress" {{ currentStatus === 'in progress' ? 'selected' : '' }}>W trakcie</option>
+        <option value="ready" {{ currentStatus === 'ready' ? 'selected' : '' }}>Gotowe</option>
+        <option value="done" {{ currentStatus === 'done' ? 'selected' : '' }}>Zakończone</option>
       @end
     @end
 
-    @field({ label: 'Services', name: 'serviceIds' })
+    @field({ label: 'Usługi', name: 'serviceIds' })
       <div class="checkbox-group">
         @let(selectedServiceIds = old('serviceIds') || job.services.map(s => s.id))
         @each(service in services)
@@ -37,32 +37,32 @@
             <input type="checkbox" name="serviceIds[]" value="{{ service.id }}"
               data-price="{{ service.price }}"
               {{ selectedServiceIds.includes(service.id) ? 'checked' : '' }}>
-            {{ service.name }} (${{ service.price }})
+            {{ service.name }} ({{ service.price }} zł)
           </label>
         @end
       </div>
     @end
 
-    @field({ label: 'Car Parts', name: 'carParts' })
+    @field({ label: 'Części samochodowe', name: 'carParts' })
       <div id="car-parts-container">
         @let(usages = old('carParts') || job.carPartUsages.map(u => ({ carPartId: u.carPartId, quantity: u.quantity })))
         @each((usage, index) in usages)
           <div class="car-part-row">
             <select name="carParts[{{ index }}][carPartId]" class="car-part-select">
-              <option value="" data-price="0">Select Part</option>
+              <option value="" data-price="0">Wybierz część</option>
               @each(part in carParts)
                 <option value="{{ part.id }}" data-price="{{ part.price }}" {{ usage.carPartId === part.id ? 'selected' : '' }}>
-                  {{ part.name }} (${{ part.price }})
+                  {{ part.name }} ({{ part.price }} zł)
                 </option>
               @end
             </select>
-            <input type="number" name="carParts[{{ index }}][quantity]" value="{{ usage.quantity }}" min="1" placeholder="Qty" class="car-part-qty">
-            <button type="button" class="remove-part">Remove</button>
+            <input type="number" name="carParts[{{ index }}][quantity]" value="{{ usage.quantity }}" min="1" placeholder="Ilość" class="car-part-qty">
+            <button type="button" class="remove-part">Usuń</button>
           </div>
         @end
         <input type="hidden" id="car-parts-count" value="{{ usages.length }}">
       </div>
-      <button type="button" id="add-part">Add Part</button>
+      <button type="button" id="add-part">Dodaj część</button>
     @end
 
     <script>
@@ -112,13 +112,13 @@
           div.className = 'car-part-row';
           div.innerHTML = `
             <select name="carParts[${partIndex}][carPartId]" class="car-part-select">
-              <option value="" data-price="0">Select Part</option>
+              <option value="" data-price="0">Wybierz część</option>
               @each(part in carParts)
-                <option value="{{ part.id }}" data-price="{{ part.price }}">{{ part.name }} (${{ part.price }})</option>
+                <option value="{{ part.id }}" data-price="{{ part.price }}">{{ part.name }} ({{ part.price }} zł)</option>
               @end
             </select>
-            <input type="number" name="carParts[${partIndex}][quantity]" value="1" min="1" placeholder="Qty" class="car-part-qty">
-            <button type="button" class="remove-part">Remove</button>
+            <input type="number" name="carParts[${partIndex}][quantity]" value="1" min="1" placeholder="Ilość" class="car-part-qty">
+            <button type="button" class="remove-part">Usuń</button>
           `;
           container.appendChild(div);
           partIndex++;
@@ -134,21 +134,21 @@
       })();
     </script>
 
-    @field({ label: 'Start Date', name: 'startDate' })
+    @field({ label: 'Data rozpoczęcia', name: 'startDate' })
       @!input({ type: 'datetime-local', name: 'startDate', value: old('startDate') || (job.startDate ? job.startDate.toFormat("yyyy-MM-dd'T'HH:mm") : '') })
     @end
 
-    @field({ label: 'End Date', name: 'endDate' })
+    @field({ label: 'Data zakończenia', name: 'endDate' })
       @!input({ type: 'datetime-local', name: 'endDate', value: old('endDate') || (job.endDate ? job.endDate.toFormat("yyyy-MM-dd'T'HH:mm") : '') })
     @end
 
-    @field({ label: 'Total Price', name: 'totalPrice' })
+    @field({ label: 'Cena całkowita', name: 'totalPrice' })
       @!input({ type: 'number', name: 'totalPrice', id: 'totalPrice', value: old('totalPrice') || job.totalPrice, step: '0.01', readonly: true })
     @end
 
     <div class="form-actions">
-      @!button({ text: 'Update Job' })
-      @!link({ route: 'mechanic.jobs.index', text: 'Cancel' })
+      @!button({ text: 'Aktualizuj zlecenie' })
+      @!link({ route: 'mechanic.jobs.index', text: 'Anuluj' })
     </div>
   @end
 @end

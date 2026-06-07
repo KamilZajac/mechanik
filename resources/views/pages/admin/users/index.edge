@@ -1,16 +1,16 @@
 @layout()
-  <h1>Users</h1>
+  <h1>Użytkownicy</h1>
   <div class="actions">
-    @!link({ route: 'admin.users.create', text: 'Add New User' })
+    @!link({ route: 'admin.users.create', text: 'Dodaj nowego użytkownika', class: 'black-btn' })
   </div>
 
   <table>
     <thead>
       <tr>
-        <th>Full Name</th>
+        <th>Imię i nazwisko</th>
         <th>Email</th>
-        <th>Role</th>
-        <th>Actions</th>
+        <th>Rola</th>
+        <th>Akcje</th>
       </tr>
     </thead>
     <tbody>
@@ -20,10 +20,10 @@
           <td>{{ user.email }}</td>
           <td>{{ user.role }}</td>
           <td>
-            @!link({ route: 'admin.users.edit', params: { id: user.id }, text: 'Edit' })
+            @!link({ route: 'admin.users.edit', params: { id: user.id }, text: 'Edytuj' })
             @if(auth.user.id !== user.id)
               @form({ route: 'admin.users.destroy', params: { id: user.id }, method: 'DELETE', class: 'inline' })
-                @!button({ text: 'Delete' })
+                @!button({ text: 'Usuń' })
               @end
             @endif
           </td>
